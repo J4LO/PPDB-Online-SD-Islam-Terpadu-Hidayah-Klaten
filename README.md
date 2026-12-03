@@ -60,9 +60,3 @@ Aplikasi web Penerimaan Peserta Didik Baru (PPDB/PSB) Online untuk **SD Islam Te
    ```bash
    php artisan serve
    ```
-
-## Informasi Sekolah
-- **Nama Sekolah:** SD Islam Terpadu Hidayah Klaten
-- **Alamat:** Jl. Singosari, Jetis, Belang Wetan, Kec. Klaten Utara, Kab. Klaten, Jawa Tengah 57438
-- **Email:** SDislamhidayahKlaten@gmail.com
-- **Telepon:** +62 813 8477-3838
