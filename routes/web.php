@@ -1,17 +1,20 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\LoginController;
-use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\CasisController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\PanitiaController;
 use App\Http\Controllers\OrangtuaController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PengaturanController;
 use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\PendaftaranController;
-use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\BiayaDaftarUlangController;
+use App\Http\Controllers\PanitiaDaftarUlangController;
+use App\Http\Controllers\CalonSiswaDaftarUlangController;
 
 // Public routes
 Route::get('/', [PengaturanController::class, 'index'])->name('login');
@@ -35,6 +38,10 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/pelunasan', [PembayaranController::class, 'pelunasan'])->name('pelunasan');
         Route::get('/beranda/pengumuman', [PengumumanController::class, 'index'])->name('pengumuman');
         Route::get('/unduh pengumuman/{id}', [PengumumanController::class, 'unduh'])->name('unduh');
+
+        Route::get('/daftar-ulang', [CalonSiswaDaftarUlangController::class, 'show'])->name('calon_siswa.daftar_ulang.show');
+        Route::post('/daftar-ulang', [CalonSiswaDaftarUlangController::class, 'store'])->name('calon_siswa.daftar_ulang.store');
+        Route::get('/daftar-ulang/print', [CalonSiswaDaftarUlangController::class, 'print'])->name('calon_siswa.daftar_ulang.print');
     });
 
     // Panitia routes
@@ -63,6 +70,14 @@ Route::middleware(['auth'])->group(function () {
             Route::get('laporan pendaftaran', [LaporanController::class, 'unduhpendaftaran'])->name('unduhpendaftaran');
             Route::get('laporan pembayaran', [LaporanController::class, 'unduhpembayaran'])->name('unduhpembayaran');
         });
+
+        Route::prefix('panitia')->group(function () {
+            Route::get('/daftar-ulang', [PanitiaDaftarUlangController::class, 'index'])->name('panitia.daftar_ulang.index');
+            Route::get('/daftar-ulang/{id}', [PanitiaDaftarUlangController::class, 'show'])->name('panitia.daftar_ulang.show');
+            Route::put('/daftar-ulang/{id}', [PanitiaDaftarUlangController::class, 'update'])->name('panitia.daftar_ulang.update');
+        });
+        Route::get('/laporan/daftar-ulang', [PanitiaDaftarUlangController::class, 'laporanDaftarUlang'])->name('laporan.daftar-ulang.index');
+        Route::get('/laporan/daftar-ulang/cetak', [PanitiaDaftarUlangController::class, 'cetak'])->name('laporan.daftar-ulang.cetak');
     });
 
     // Admin routes
@@ -134,6 +149,14 @@ Route::middleware(['auth'])->group(function () {
             Route::get('edit/{id}', [PengaturanController::class, 'edit'])->name('tahun.edit');
             Route::post('update/{id}', [PengaturanController::class, 'update'])->name('tahun.update');
             Route::delete('delete/{id}', [PengaturanController::class, 'delete'])->name('tahun.delete');
+        });
+
+
+        Route::prefix('biaya-daftar-ulang')->group(function () {
+            Route::get('/', [BiayaDaftarUlangController::class, 'index'])->name('biaya-daftar-ulang.index');
+            Route::post('/', [BiayaDaftarUlangController::class, 'store'])->name('biaya-daftar-ulang.store');
+            Route::put('/{id}', [BiayaDaftarUlangController::class, 'update'])->name('biaya-daftar-ulang.update');
+            Route::delete('/{id}', [BiayaDaftarUlangController::class, 'destroy'])->name('biaya-daftar-ulang.destroy');
         });
     });
 });

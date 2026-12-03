@@ -137,6 +137,7 @@
     </footer>
 
     <!-- Modal Login -->
+    <!-- Modal Login -->
     <div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="loginModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -147,31 +148,28 @@
                     </button>
                 </div>
                 <div class="modal-body">
-
-                    <!-- Place your login form here -->
-                    <form action="{{ route('loginproses') }}" method="post">
+                    <form action="{{ route('loginproses') }}" method="post" id="loginForm">
                         @csrf
                         <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="text" class="form-control" name="email" placeholder="Masukkan Email" required>
+                            <label for="loginEmail">Email</label>
+                            <input type="text" class="form-control" id="loginEmail" name="email" placeholder="Masukkan Email" required>
                         </div>
                         <div class="form-group">
-                            <label for="password">Password</label>
-                            <input type="password" class="form-control" name="password" placeholder="Masukkan Password" required>
+                            <label for="loginPassword">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" name="password" placeholder="Masukkan Password" required>
                         </div>
-
                         <div class="form-group">
-                            <div class="input-group" style="margin-top: 10px;">
-                                <span id="num1" class="input-group-addon plus-sign"></span>
+                            <label>Verifikasi Captcha</label>
+                            <div class="input-group">
+                                <span id="loginNum1" class="input-group-addon plus-sign"></span>
                                 <span class="input-group-addon plus-sign">+</span>
-                                <span id="num2" class="input-group-addon plus-sign"></span>
-                                <input type="hidden" name="num1" id="num1_input" value="" readonly class="form-control col-3">
+                                <span id="loginNum2" class="input-group-addon plus-sign"></span>
+                                <input type="hidden" name="num1" id="loginNum1Input">
+                                <input type="hidden" name="num2" id="loginNum2Input">
                                 <span class="input-group-addon wow-sign" style="margin-left: 20px;"><b>=</b></span>
-                                <input type="hidden" name="num2" id="num2_input" value="" readonly class="form-control col-3">
-                                <input type="text" style="margin-left: 20px;" class="form-control" name="captcha" id="captcha_input" placeholder="Masukan Jawaban Dengan Benar" required>
+                                <input type="text" style="margin-left: 20px;" class="form-control" name="captcha" id="loginCaptchaInput" placeholder="Masukan Jawaban Dengan Benar" required>
                             </div>
                         </div>
-
                         <button type="submit" class="btn btn-primary">Login</button>
                     </form>
                 </div>
@@ -283,73 +281,132 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 
-    <script>
-        $(document).ready(function() {
-            $('#loginModal').on('show.bs.modal', function() {
-                var num1 = Math.floor(Math.random() * (9 - 1 + 1)) + 1;
-                var num2 = Math.floor(Math.random() * (9 - 1 + 1)) + 1;
 
-                $('#num1').text(num1);
-                $('#num2').text(num2);
 
-                // Menyimpan nilai ke dalam input tersembunyi
-                $('#num1_input').val(num1);
-                $('#num2_input').val(num2);
-            });
-        });
-
-        function validateCaptcha() {
-            var num1 = parseInt($('#num1_input').val());
-            var num2 = parseInt($('#num2_input').val());
-            var userAnswer = parseInt($('#captcha_input').val());
-
-            if (userAnswer !== num1 + num2) {
-                alert('Captcha verification failed');
-                return false;
-            }
-
-            return true;
-        }
-    </script>
-
+    <!-- Modal Register -->
     <!-- Modal Register -->
     <div class="modal fade" id="registerModal" tabindex="-1" role="dialog" aria-labelledby="registerModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
-            <div class="modal-content register-modal">
-                <div class="modal-header">
+            <div class="modal-content">
+                <div class="modal-header text-white">
                     <h5 class="modal-title" id="registerModalLabel">REGISTRASI</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <!-- Registration form -->
-                    <form action="/registrasi" method="post">
+                    <form action="/registrasi" method="post" id="registerForm">
                         @csrf
                         <div class="form-group">
                             <label for="newUsername">Username</label>
-                            <input type="text" class="form-control" name="name" placeholder="Masukkan username" required>
+                            <input type="text" class="form-control" id="newUsername" name="name" placeholder="Masukkan username" required>
                         </div>
                         <div class="form-group">
                             <label for="newEmail">Email</label>
-                            <input type="email" class="form-control" name="email" placeholder="Masukkan Email" required>
+                            <input type="email" class="form-control" id="newEmail" name="email" placeholder="Masukkan Email" required>
                         </div>
-                        <div class="form-row">
-                            <div class="form-group col-md-6">
-                                <label for="newPassword">Password</label>
-                                <input type="password" class="form-control" name="password" placeholder="Masukkan Password" required>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="newPassword">Konfirmasi Password</label>
-                                <input type="password" class="form-control" name="password" placeholder="Konfirmasi Password" required>
+                        <div class="form-group">
+                            <label for="newPassword">Password</label>
+                            <input type="password" class="form-control" id="newPassword" name="password" placeholder="Masukkan Password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Konfirmasi Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" name="password_confirmation" placeholder="Konfirmasi Password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Verifikasi Captcha</label>
+                            <div class="input-group">
+                                <span id="registerNum1" class="input-group-addon plus-sign"></span>
+                                <span class="input-group-addon plus-sign">+</span>
+                                <span id="registerNum2" class="input-group-addon plus-sign"></span>
+                                <input type="hidden" name="num1" id="registerNum1Input">
+                                <input type="hidden" name="num2" id="registerNum2Input">
+                                <span class="input-group-addon wow-sign" style="margin-left: 20px;"><b>=</b></span>
+                                <input type="text" style="margin-left: 20px;" class="form-control" name="captcha" id="registerCaptchaInput" placeholder="Jawaban" required>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary">Daftar</button>
+                        <button type="submit" class="btn btn-primary btn-block">Daftar</button>
                     </form>
                 </div>
             </div>
         </div>
     </div>
+    <script>
+        // CAPTCHA functionality for both login and registration forms
+        function initCaptcha(prefix) {
+            var num1 = Math.floor(Math.random() * 9) + 1;
+            var num2 = Math.floor(Math.random() * 9) + 1;
+            $(`#${prefix}Num1`).text(num1);
+            $(`#${prefix}Num2`).text(num2);
+            $(`#${prefix}Num1Input`).val(num1);
+            $(`#${prefix}Num2Input`).val(num2);
+        }
+
+        function validateCaptcha(prefix) {
+            var num1 = parseInt($(`#${prefix}Num1Input`).val());
+            var num2 = parseInt($(`#${prefix}Num2Input`).val());
+            var userAnswer = parseInt($(`#${prefix}CaptchaInput`).val());
+
+            if (isNaN(userAnswer) || userAnswer !== num1 + num2) {
+                alert('Verifikasi Captcha gagal. Silakan coba lagi.');
+                initCaptcha(prefix);
+                $(`#${prefix}CaptchaInput`).val('');
+                return false;
+            }
+            return true;
+        }
+
+        $(document).ready(function() {
+            // Login modal functionality
+            $('#loginModal').on('show.bs.modal', function() {
+                initCaptcha('login');
+                $('#loginForm')[0].reset();
+            });
+
+            $('#loginModal').on('shown.bs.modal', function() {
+                $('#loginEmail').focus();
+            });
+
+            // Registration modal functionality
+            $('#registerModal').on('show.bs.modal', function() {
+                initCaptcha('register');
+                $('#registerForm')[0].reset();
+            });
+
+            $('#registerModal').on('shown.bs.modal', function() {
+                $('#newUsername').focus();
+            });
+
+            // Reinitialize captcha every 30 seconds for both forms
+            setInterval(function() {
+                initCaptcha('login');
+                initCaptcha('register');
+            }, 30000);
+
+            // Login form submission
+            $('#loginForm').on('submit', function(e) {
+                if (!validateCaptcha('login')) {
+                    e.preventDefault();
+                }
+            });
+
+            // Registration form submission
+            $('#registerForm').on('submit', function(e) {
+                if (!validateCaptcha('register')) {
+                    e.preventDefault();
+                    return false;
+                }
+
+                var password = $('#newPassword').val();
+                var confirmPassword = $('#confirmPassword').val();
+                if (password !== confirmPassword) {
+                    alert('Konfirmasi password tidak cocok.');
+                    e.preventDefault();
+                    return false;
+                }
+            });
+        });
+    </script>
 
     <!-- Bootstrap JavaScript dan jQuery -->
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>

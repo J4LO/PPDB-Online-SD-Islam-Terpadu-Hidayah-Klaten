@@ -9,7 +9,22 @@
     <!-- Ikon Favicon -->
     <link rel="icon" href="{{ asset('favicon-16x16') }}">
 
-    <!-- ... (kode lainnya) ... -->
+    <style>
+        .nav-sidebar>.nav-item {
+            margin-bottom: 5px;
+        }
+
+        .nav-treeview>.nav-item>.nav-link {
+            padding-left: 30px;
+            font-size: 14px;
+        }
+
+        .menu-separator {
+            border-top: 1px solid rgba(255, 255, 255, 1);
+            margin: px 0;
+        }
+    </style>
+    @stack('styles')
 </head>
 
 <!-- Google Font: Source Sans Pro -->
@@ -42,7 +57,7 @@
                     <a href="/beranda/profil casis" class="nav-link" style=" font-weight: bold; color: White;">Profil</a>
                 </li>
                 <li class="nav-item d-none d-sm-inline-block" style="margin-left: 170px;">
-                    <a class="nav-link" style=" font-weight: bold; color: White;">PENERIMAAN SISWA BARU | SD Islam Terpadu Hidayah Klaten</a>
+                    <a class="nav-link" style=" font-weight: bold; color: White;">PENERIMAAN SISWA BARU </a>
                 </li>
             </ul>
 
@@ -61,14 +76,14 @@
         <!-- Main Sidebar Container -->
         <aside class="main-sidebar" style="background-color:cadetblue;">
             <!-- Brand Logo -->
-            <a class="brand-link" style="text-align: center;">
+            <a href="{{ route('berandacasis') }}" class="brand-link elevation-1" style="text-align: center;">
                 <span class="brand-text font-weight" style="color:aliceblue;">SD Islam Terpadu Hidayah</span>
             </a>
 
             <!-- Sidebar -->
             <div class="sidebar">
                 <!-- Sidebar user panel (optional) -->
-                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                <div class="user-panel mt-3 pb-3 mb-0 d-flex">
                     <div class="image">
                         <img src="{{ asset('template/dist/img/user2-128x128.jpg' )}}" class="img-circle elevation-2" alt="User profile picture">
                     </div>
@@ -81,60 +96,51 @@
                         <p>User not authenticated</p>
                         @endif
                     </div>
-
                 </div>
-
-                <!-- SidebarSearch Form -->
-                <div class="form-inline">
-                    <div class="input-group" data-widget="sidebar-search">
-                        <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
-                        <div class="input-group-append">
-                            <button class="btn btn-sidebar">
-                                <i class="fas fa-search fa-fw"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
+                <div class="menu-separator mb-3"></div>
                 <!-- Sidebar Menu -->
                 <nav class="mt-2">
                     <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-                        <li class="nav-item menu-open">
-
                         <li class="nav-item">
-                            <a href="/beranda/casis" class="nav-link" style=" font-weight: bold; color: white;">
-                                <i class="fa fa-home" aria-hidden="true"></i>
-                                <p>
-                                    DASHBOARD
-                                </p>
+                            <a href="{{ route('berandacasis') }}" class="nav-link {{ Request::routeIs('berandacasis') ? 'active' : '' }}" style="font-weight: bold; color: white; {{ Request::routeIs('berandacasis') ? 'background-color: rgba(255,255,255,0.1);' : '' }}">
+                                <i class="nav-icon fa fa-home" aria-hidden="true"></i>
+                                <p>DASHBOARD</p>
                             </a>
                         </li>
 
                         <li class="nav-item">
-                            <a href="/beranda/form" class="nav-link" style=" font-weight: bold; color: white;">
-                                <i class="fa fa-address-card" aria-hidden="true"></i>
-                                <p>
-                                    PENDAFTARAN
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/beranda/informasi pembayaran" class="nav-link" style=" font-weight: bold; color: white;">
-                                <i class="fa fa-credit-card" aria-hidden="true"></i>
-                                <p>
-                                    PEMBAYARAN
-                                </p>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="/beranda/pengumuman" class="nav-link" style=" font-weight: bold; color: white;">
-                                <i class="fa fa-bullhorn" aria-hidden="true"></i>
-                                <p>
-                                    PENGUMUMAN
-                                </p>
+                            <a href="{{ route('formcasis') }}" class="nav-link {{ Request::routeIs('formcasis') ? 'active' : '' }}" style="font-weight: bold; color: white; {{ Request::routeIs('formcasis') ? 'background-color: rgba(255,255,255,0.1);' : '' }}">
+                                <i class="nav-icon fa fa-address-card" aria-hidden="true"></i>
+                                <p>PENDAFTARAN</p>
                             </a>
                         </li>
 
+                        <li class="nav-item">
+                            <a href="{{ route('informasipembayaran') }}" class="nav-link {{ Request::routeIs('informasipembayaran') ? 'active' : '' }}" style="font-weight: bold; color: white; {{ Request::routeIs('informasipembayaran') ? 'background-color: rgba(255,255,255,0.1);' : '' }}">
+                                <i class="nav-icon fa fa-credit-card" aria-hidden="true"></i>
+                                <p>PEMBAYARAN</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('pengumuman') }}" class="nav-link {{ Request::routeIs('pengumuman') ? 'active' : '' }}" style="font-weight: bold; color: white; {{ Request::routeIs('pengumuman') ? 'background-color: rgba(255,255,255,0.1);' : '' }}">
+                                <i class="nav-icon fa fa-bullhorn" aria-hidden="true"></i>
+                                <p>PENGUMUMAN</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('calon_siswa.daftar_ulang.show') }}" class="nav-link {{ Request::routeIs('calon_siswa.daftar_ulang.show') ? 'active' : '' }}" style="font-weight: bold; color: white; {{ Request::routeIs('calon_siswa.daftar_ulang.show') ? 'background-color: rgba(255,255,255,0.1);' : '' }}">
+                                <i class="nav-icon fa fa-redo" aria-hidden="true"></i>
+                                <p>DAFTAR ULANG</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{{ route('logout') }}" class="nav-link" style="font-weight: bold; color: white;">
+                                <i class="nav-icon fas fa-sign-out-alt"></i>
+                                <p>LOGOUT</p>
+                            </a>
                         </li>
                     </ul>
                 </nav>
@@ -147,10 +153,7 @@
         @yield('content')
         <!-- /.content-wrapper -->
 
-        <!-- Control Sidebar -->
-        <aside class="control-sidebar control-sidebar-light">
-            <!-- Control sidebar content goes here -->
-        </aside>
+
         <!-- /.control-sidebar -->
         <footer class="main-footer">
             <strong><a href="https://adminlte.io"></a>PENERIMAAN SISWA BARU | SD Islam Terpadu Hidayah Klaten</strong>
@@ -190,6 +193,7 @@
     <script src="{{ asset('template/dist/js/demo.js')}} "></script>
     <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
     <script src="{{ asset('template/dist/js/pages/dashboard2.js')}} "></script>
+    @stack('scripts')
 </body>
 
 </html>

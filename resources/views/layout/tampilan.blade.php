@@ -42,33 +42,35 @@
                     <a href="/beranda/profil admin" class="nav-link" style=" font-weight: bold; color: White;">Profil</a>
                 </li>
                 <li class="nav-item d-none d-sm-inline-block" style="margin-left: 160px;">
-                    <a class="nav-link" style=" font-weight: bold; color: White;">PENERIMAAN SISWA BARU | SD Islam Terpadu Hidayah Klaten</a>
+                    <a class="nav-link" style=" font-weight: bold; color: White;">PENERIMAAN SISWA BARU</a>
                 </li>
             </ul>
 
             <!-- Right navbar links -->
             <ul class="navbar-nav ml-auto">
                 <!-- Navbar Search -->
-                <li class="nav-item d-none d-sm-inline-block">
+                <!-- <li class="nav-item d-none d-sm-inline-block">
                     <a href="/logout" class="nav-link" style=" font-weight: bold; color: White;">
                         <i class="fas fa-sign-out-alt"></i> Logout
                     </a>
-                </li>
+                </li> -->
 
         </nav>
         <!-- /.navbar -->
 
         <!-- Main Sidebar Container -->
-        <aside class="main-sidebar" style="background-color:cadetblue;">
+        <aside class="main-sidebar " style="background-color:cadetblue;">
+            <div class="menu-separator"></div>
+
             <!-- Brand Logo -->
-            <a class="brand-link" style="text-align: center;">
+            <a class="brand-link elevation-1" style="text-align: center;">
                 <span class="brand-text font-weight" style="color:aliceblue;">SD Islam Terpadu Hidayah</span>
             </a>
 
             <!-- Sidebar -->
             <div class="sidebar">
                 <!-- Sidebar user panel (optional) -->
-                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                <div class="user-panel mt-3 pb-3 mb-0 d-flex">
                     <div class="image">
                         <img src="{{ asset('template/dist/img/user2-128x128.jpg' )}}" class="img-circle elevation-2" alt="User profile picture">
                     </div>
@@ -83,9 +85,10 @@
                     </div>
 
                 </div>
+                <div class="menu-separator mb-3"></div>
 
                 <!-- SidebarSearch Form -->
-                <div class="form-inline">
+                <!-- <div class="form-inline">
                     <div class="input-group" data-widget="sidebar-search">
                         <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
                         <div class="input-group-append">
@@ -94,21 +97,21 @@
                             </button>
                         </div>
                     </div>
-                </div>
+                </div> -->
 
                 <!-- Sidebar Menu -->
                 <nav class="mt-2">
                     <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
                         <li class="nav-item">
-                            <a href="/beranda" class="nav-link {{ Request::is('beranda') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                <i class="fa fa-home" aria-hidden="true"></i>
+                            <a href="/beranda" class="nav-link {{ Request::is('beranda') ? 'active' : '' }}" style="color: white; font-weight: bold; {{ Request::is('beranda') ? 'background-color: rgba(255,255,255,0.1);' : '' }}">
+                                <i class="nav-icon fa fa-home" aria-hidden="true"></i>
                                 <p>DASHBOARD</p>
                             </a>
                         </li>
 
                         <li class="nav-item {{ Request::is('data/*') ? 'menu-open' : '' }}">
-                            <a class="nav-link {{ Request::is('data/*') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                <i class="fa fa-desktop" aria-hidden="true"></i>
+                            <a class="nav-link {{ Request::is('data/*') ? 'active' : '' }}" style="color: white; font-weight: bold; {{ Request::is('data/*') ? 'background-color: rgba(255,255,255,0.1);' : '' }}">
+                                <i class="nav-icon fa fa-desktop" aria-hidden="true"></i>
                                 <p>
                                     DATA MASTER
                                     <i class="fas fa-angle-left right"></i>
@@ -116,29 +119,35 @@
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
-                                    <a href="/data/casis" class="nav-link {{ Request::is('data/casis') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/data/casis" class="nav-link {{ Request::is('data/casis') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Data Calon Siswa</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="/data/ortu" class="nav-link {{ Request::is('data/ortu') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/data/ortu" class="nav-link {{ Request::is('data/ortu') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Data Orang Tua Siswa</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="/data/panitia" class="nav-link {{ Request::is('data/panitia') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/data/panitia" class="nav-link {{ Request::is('data/panitia') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Data Panitia</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('biaya-daftar-ulang.index') }}" class="nav-link {{ Request::routeIs('biaya-daftar-ulang.index') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
+                                        <p>Biaya Daftar Ulang</p>
                                     </a>
                                 </li>
                             </ul>
                         </li>
 
                         <li class="nav-item {{ Request::is('pendaftaran') || Request::is('data pembayaran') ? 'menu-open' : '' }}">
-                            <a href="#" class="nav-link {{ Request::is('pendaftaran') || Request::is('data pembayaran') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                <i class="fa fa-book" aria-hidden="true"></i>
+                            <a href="#" class="nav-link {{ Request::is('pendaftaran') || Request::is('data pembayaran') ? 'active' : '' }}" style="color: white; font-weight: bold; {{ Request::is('pendaftaran') || Request::is('data pembayaran') ? 'background-color: rgba(255,255,255,0.1);' : '' }}">
+                                <i class="nav-icon fa fa-book" aria-hidden="true"></i>
                                 <p>
                                     ADMINISTRASI
                                     <i class="fas fa-angle-left right"></i>
@@ -146,14 +155,14 @@
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
-                                    <a href="/pendaftaran" class="nav-link {{ Request::is('pendaftaran') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/pendaftaran" class="nav-link {{ Request::is('pendaftaran') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Pendaftaran</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="/data pembayaran" class="nav-link {{ Request::is('data pembayaran') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/data pembayaran" class="nav-link {{ Request::is('data pembayaran') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Pembayaran</p>
                                     </a>
                                 </li>
@@ -161,8 +170,8 @@
                         </li>
 
                         <li class="nav-item {{ Request::is('laporan/*') ? 'menu-open' : '' }}">
-                            <a href="#" class="nav-link {{ Request::is('laporan/*') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                <i class="fa fa-print" aria-hidden="true"></i>
+                            <a href="#" class="nav-link {{ Request::is('laporan/*') ? 'active' : '' }}" style="color: white; font-weight: bold; {{ Request::is('laporan/*') ? 'background-color: rgba(255,255,255,0.1);' : '' }}">
+                                <i class="nav-icon fa fa-print" aria-hidden="true"></i>
                                 <p>
                                     LAPORAN
                                     <i class="fas fa-angle-left right"></i>
@@ -170,14 +179,14 @@
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
-                                    <a href="/laporan/pendaftaran" class="nav-link {{ Request::is('laporan/pendaftaran') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/laporan/pendaftaran" class="nav-link {{ Request::is('laporan/pendaftaran') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Pendaftaran</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="/laporan/pembayaran" class="nav-link {{ Request::is('laporan/pembayaran') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/laporan/pembayaran" class="nav-link {{ Request::is('laporan/pembayaran') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Pembayaran</p>
                                     </a>
                                 </li>
@@ -185,8 +194,8 @@
                         </li>
 
                         <li class="nav-item {{ Request::is('beranda/*') ? 'menu-open' : '' }}">
-                            <a href="#" class="nav-link {{ Request::is('beranda/*') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                <i class="fa fa-cog" aria-hidden="true"></i>
+                            <a href="#" class="nav-link {{ Request::is('beranda/*') ? 'active' : '' }}" style="color: white; font-weight: bold; {{ Request::is('beranda/*') ? 'background-color: rgba(255,255,255,0.1);' : '' }}">
+                                <i class="nav-icon fa fa-cog" aria-hidden="true"></i>
                                 <p>
                                     PENGATURAN
                                     <i class="fas fa-angle-left right"></i>
@@ -194,34 +203,40 @@
                             </a>
                             <ul class="nav nav-treeview">
                                 <li class="nav-item">
-                                    <a href="/beranda/datauser" class="nav-link {{ Request::is('beranda/datauser') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/beranda/datauser" class="nav-link {{ Request::is('beranda/datauser') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Data User</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="/beranda/tahun ajar" class="nav-link {{ Request::is('beranda/tahun ajar') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/beranda/tahun ajar" class="nav-link {{ Request::is('beranda/tahun ajar') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Tahun Ajar</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="/beranda/pengaturan" class="nav-link {{ Request::is('beranda/pengaturan') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/beranda/pengaturan" class="nav-link {{ Request::is('beranda/pengaturan') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Landing Page</p>
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    <a href="/beranda/pengumuman seleksi" class="nav-link {{ Request::is('beranda/pengumuman seleksi') ? 'active' : '' }}" style="font-weight: bold; color: white;">
-                                        <i class="far fa-circle nav-icon"></i>
+                                    <a href="/beranda/pengumuman seleksi" class="nav-link {{ Request::is('beranda/pengumuman seleksi') ? 'active font-weight-bold' : '' }}" style="color: white; font-weight: bold;">
+                                        <i class="nav-icon far fa-circle"></i>
                                         <p>Pengumuman</p>
                                     </a>
                                 </li>
                             </ul>
                         </li>
+
+                        <li class="nav-item">
+                            <a href="/logout" class="nav-link" style="color: white; font-weight: bold;">
+                                <i class="nav-icon fas fa-sign-out-alt"></i>
+                                <p>LOGOUT</p>
+                            </a>
+                        </li>
                     </ul>
                 </nav>
-                <!-- /.sidebar-menu -->
             </div>
             <!-- /.sidebar -->
         </aside>
@@ -273,6 +288,21 @@
     <script src="{{ asset('template/dist/js/demo.js')}} "></script>
     <!-- AdminLTE dashboard demo (This is only for demo purposes) -->
     <script src="{{ asset('template/dist/js/pages/dashboard2.js')}} "></script>
+    <style>
+        .nav-sidebar>.nav-item {
+            margin-bottom: 5px;
+        }
+
+        .nav-treeview>.nav-item>.nav-link {
+            padding-left: 30px;
+            font-size: 14px;
+        }
+
+        .menu-separator {
+            border-top: 1px solid rgba(255, 255, 255, 1);
+            margin: px 0;
+        }
+    </style>
 </body>
 
 </html>
